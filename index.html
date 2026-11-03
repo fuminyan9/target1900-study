@@ -247,52 +247,298 @@ select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:1
   .word-card{min-height:350px}
   .answer{font-size:20px}
 }
+
+/* TARGET 1900 / refined product UI · design v2 */
+:root{
+  --bg:#f6f9fd;--panel:#fff;--text:#142442;--muted:#697b94;
+  --line:#e3eaf3;--accent:#2e6df1;--accent2:#edf3ff;
+  --ok:#1da88f;--okbg:#e8f8f4;--bad:#c84654;--badbg:#fff0f2;
+  --warn:#a46b12;--warnbg:#fff8eb;
+  --shadow:0 10px 32px rgba(29,56,105,.055);--radius:21px;
+}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{background:#eaf0f8;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+button,select,input{font-family:inherit}
+button:disabled{cursor:not-allowed!important;opacity:.52!important;box-shadow:none!important}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(46,109,241,.38);outline-offset:3px}
+.app{max-width:510px;margin:auto;padding:0 19px calc(103px + env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top);min-height:100dvh;background:var(--bg);box-shadow:0 0 60px rgba(32,66,110,.09)}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;margin:0 -2px;gap:12px}
+.brand{font-size:22px;letter-spacing:-.055em;font-weight:900;line-height:1;color:#10213e}
+.brand span{letter-spacing:-.05em}
+.iconbtn{width:42px;height:42px;border:0;border-radius:13px;background:transparent;color:#263b61;box-shadow:none}
+.iconbtn:hover{background:#edf2fa}
+.visually-hidden{position:absolute!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;height:1px!important;width:1px!important;overflow:hidden!important;padding:0!important;border:0!important}
+.card{border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.primary{background:linear-gradient(180deg,#397afa,#2668ed);box-shadow:0 8px 18px rgba(46,109,241,.18);border-radius:15px;min-height:54px;font-weight:850;font-size:14px}
+.primary:hover:not(:disabled){filter:brightness(.98)}
+.secondary,.good,.badbtn,.danger{border-radius:14px}
+.section-title{font-size:13px;margin:23px 3px 10px;color:#58708f}
+.eyebrow{font-weight:700;font-size:13px;color:#4c6587;letter-spacing:.015em}
+.dashboard-heading{padding:8px 7px 21px}
+.dashboard-heading h1{font-size:clamp(27px,7vw,34px);font-weight:900;line-height:1.27;margin:13px 0 0;letter-spacing:-.065em;color:#112447}
+.overview-card{padding:18px 17px 13px}
+.overview-layout{display:flex;align-items:center;gap:18px}
+.ring-box{height:137px;width:137px;position:relative;flex:0 0 137px}
+.progress-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track{stroke:#e4ebf3}
+.ring-value{stroke:#27b7a8;stroke-linecap:round;transition:stroke-dasharray .35s ease}
+.ring-number{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring-number strong{font-size:28px;letter-spacing:-.05em;font-weight:900}
+.ring-number small{color:#71829b;font-size:10px;font-weight:750;margin-top:7px}
+.overview-copy{flex:1;min-width:0}
+.overview-number{display:flex;align-items:baseline;white-space:nowrap;gap:6px}
+.overview-number b{font-size:clamp(29px,8.4vw,37px);font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.overview-number span{color:#5c6e8b;font-size:14px;font-weight:750}
+.overview-track{height:10px;border-radius:15px;background:#e6ecf4;overflow:hidden;margin:12px 0 10px}
+.overview-track>div{height:100%;border-radius:inherit;background:#27b7a8;transition:width .3s}
+.overview-copy p{font-size:11px;line-height:1.6;margin:0;color:#7d8ca1}
+.data-caption{display:flex;align-items:center;gap:7px;margin-top:13px;padding-top:10px;border-top:1px solid #edf1f6;min-height:26px}
+.data-caption .dot{height:7px;width:7px;background:#26b399}
+.data-caption strong{font-size:10px;color:#697b94;font-weight:800}
+.data-caption>span:last-child{font-size:9px;color:#91a0b1;margin-left:auto;text-align:right}
+.home-stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.highlight-stat{display:flex;align-items:center;gap:11px;min-width:0;padding:15px 12px;border-radius:18px;min-height:101px}
+.stat-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:0 0 46px}
+.stat-icon-fire{background:#fff0e5;color:#ed8b31}
+.stat-icon-chart{background:#e9f2ff;color:var(--accent)}
+.highlight-copy{min-width:0}
+.highlight-copy>span{display:block;color:#556985;font-size:11px;font-weight:800;white-space:nowrap}
+.highlight-copy>div{display:flex;align-items:baseline;gap:4px;margin-top:5px}
+.highlight-copy strong{font-size:26px;font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.highlight-copy em{font-size:11px;font-style:normal;font-weight:750;color:#657994}
+.new100-card{margin-top:17px;padding:21px 20px 18px;background:#fff;border-color:var(--line)}
+.feature-top{display:flex;align-items:center;gap:10px;min-width:0}
+.feature-ico{height:43px;width:43px;border-radius:15px;display:grid;place-items:center;flex:0 0 43px}
+.book-icon{background:#eaf2ff;color:#2670f8}
+.feature-top h2{font-size:15px;font-weight:850;letter-spacing:-.025em;margin:0}
+.feature-arrow{margin-left:auto;color:#284269;font-size:29px;font-weight:300;line-height:1}
+.next-section{font-size:30px;font-weight:900;letter-spacing:-.057em;margin:15px 0 2px}
+.next-range{font-size:17px;color:#526c8b;font-weight:650;letter-spacing:-.015em}
+.new100-progress{height:11px;margin:20px 0 7px;background:#e7ecf3}
+.new100-progress>div{background:#27b7a8;transition:width .3s}
+.next-progress-label{display:flex;justify-content:space-between;gap:9px;font-size:11px;color:#61738d;font-weight:750;margin:0 0 17px}
+.next-progress-label b{font-weight:800}
+.new100-card .primary{min-height:56px;width:100%;font-size:15px}
+.new100-card .primary span{margin-right:5px}
+.next-desc{color:#76869b;font-size:10px;line-height:1.6;margin:12px 0 0}
+.home-review{display:flex;align-items:center;gap:13px;width:100%;margin-top:14px;padding:19px 16px;min-height:109px;cursor:pointer;text-align:left;color:var(--text)}
+.home-review:hover:not(:disabled){background:#fcfdff;border-color:#d1e0f6}
+.review-icon{border-radius:50%;height:49px;width:49px;flex-basis:49px;color:#2373f0;background:#e9f2ff}
+.home-review-copy{flex:1;min-width:0}
+.home-review-copy strong{display:block;font-size:16px;font-weight:850;letter-spacing:-.025em}
+.home-review-copy small{display:block;font-size:10px;color:#7e8da2;margin-top:8px;line-height:1.4}
+.home-review-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-review-count b{font-size:26px;font-weight:900;letter-spacing:-.04em}
+.home-review-count small{font-size:12px;margin-left:3px;color:#526b8e}
+.home-review .feature-arrow{margin-left:0;font-size:24px;color:#667b97}
+.advanced-details{margin:16px 0 0;border:1px solid #dfe8f3;border-radius:16px;background:rgba(255,255,255,.7);overflow:hidden}
+.advanced-details>summary{display:flex;align-items:center;justify-content:space-between;padding:17px 17px;color:#4e6587;cursor:pointer;font-weight:790;font-size:13px;list-style:none}
+.advanced-details>summary::-webkit-details-marker,.listen-extras>summary::-webkit-details-marker{display:none}
+.advanced-details[open]>summary svg{transform:rotate(180deg)}
+.advanced-inside{padding:0 13px 16px}
+.secondary-metrics{margin-top:5px}
+.secondary-metrics .stat{padding:12px}
+.secondary-metrics .stat .v{font-size:22px}
+.secondary-metrics .stat .k{font-size:11px}
+.advanced-inside .section-title{margin-top:25px}
+.advanced-inside .start-wrap{position:static;margin-top:14px;z-index:auto}
+.advanced-inside .plan-card,.advanced-inside .focus-card,.advanced-inside .section-progress-card,.advanced-inside .rescue-card{box-shadow:none}
+/* shared page typography */
+.page-heading{padding:9px 5px 20px}
+.page-heading h1{font-size:29px;font-weight:900;letter-spacing:-.055em;line-height:1.25;margin:8px 0 5px}
+.page-heading p{font-size:12px;color:#6d809a;margin:0;line-height:1.65}
+.page-heading .eyebrow{color:var(--accent);font-size:10px;letter-spacing:.14em}
+.nav{width:min(510px,100%);padding:9px 13px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid #e5ecf3;gap:2px;box-shadow:0 -6px 28px rgba(47,75,107,.035)}
+.nav button{min-height:61px;color:#6a7d99;border-radius:12px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 0;background:transparent}
+.nav button.active{background:transparent;color:#226dfa}
+.nav button .nav-icon{width:24px;height:24px;display:block;flex:none}
+.nav button.active .nav-icon{stroke-width:2.35}
+.nav button:hover{background:#f2f6fd}
+/* study / mistakes / report */
+.study-top{margin:8px 0 16px}
+.word-card{padding:23px 22px 20px;min-height:385px}
+.word-zone{padding:27px 8px 15px}
+.word{font-size:clamp(35px,10vw,57px);color:#132440}
+.speak{background:#edf3ff;color:var(--accent)}
+.timerline,.progress-track{background:#e6edf6}
+.knowbtn{background:#3074fa;border-radius:17px;font-size:16px}
+.session-note{line-height:1.7;font-size:11px;color:#71839a}
+.mistake-list .mistake{padding:17px}
+.mistake .en{color:#122442}
+.toolbar .search{min-width:0;outline-offset:2px}
+.stats-grid .stat{box-shadow:var(--shadow)}
+.bar-v{background:#2f76f7}
+/* commute listening */
+.listen-heading{padding:5px 5px 15px}
+.listen-heading h1{font-size:30px;margin:1px 0 5px}
+.listen-heading p{font-size:14px;color:#6e7e99;font-weight:650}
+.listen-heading p span{color:#91a1b8;margin:0 5px}
+.listen-settings{padding:19px 18px 11px;border-radius:20px}
+.listen-filter-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.listen-filter-icon{display:grid;place-items:center;border-radius:50%;color:#246cf1;background:#edf3ff;width:38px;height:38px;font-size:16px;padding-left:3px}
+.listen-filter-heading h2{font-size:15px;font-weight:850;letter-spacing:-.02em;margin:0}
+.listen-tabs{display:grid;grid-template-columns:1.09fr 1fr 1fr;gap:4px;background:#f0f4fa;border-radius:12px;padding:4px;margin-bottom:13px}
+.listen-tab{min-width:0;border:1.5px solid transparent;border-radius:9px;padding:10px 3px;min-height:41px;color:#657994;font-weight:760;background:transparent;font-size:11.5px;white-space:nowrap}
+.listen-tab.selected{border-color:#3577ff;color:#2168ed;background:#fff;box-shadow:0 2px 8px rgba(57,113,220,.08)}
+.section-range-box{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 7px}
+.section-picker{min-width:0;border-radius:12px;background:#f2f6fa;padding:9px}
+.section-picker label{font-size:11px;color:#6c7d96;display:block;font-weight:700;margin:0 0 6px 2px}
+.section-picker select{width:100%;max-width:none;min-width:0;height:42px;border:1px solid #dce4ef;border-radius:9px;box-shadow:0 1px 3px rgba(30,51,75,.03);background:#fff;font-size:13px;font-weight:750;color:#223752;padding:8px 22px 8px 9px}
+.listen-range-caption{font-size:12px;color:#286df0;font-weight:800;margin:8px 2px 15px;letter-spacing:.005em}
+.listen-limit-row{border-top:1px solid #e6ecf4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px 11px}
+.listen-limit-row label{font-size:13px;font-weight:800;color:#354c70}
+.listen-limit-row select{font-size:13px;font-weight:700;min-width:145px;height:44px;padding-left:12px;color:#34496a;border-radius:11px;background:#fff}
+.listen-extras{border-top:1px solid #edf1f7}
+.listen-extras>summary{color:#7a8ba3;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:11px 3px;font-size:11px;font-weight:750;list-style:none}
+.listen-extras[open]>summary span{transform:rotate(180deg)}
+.listen-extras .row{padding:12px 0;gap:9px}
+.listen-extras .row select{max-width:175px;min-width:115px;font-size:12px}
+.listen-extras .label strong{font-size:12px}
+.listen-extras .label span{font-size:10px}
+.listen-player{margin-top:15px;padding:18px 18px 15px;text-align:center;border-radius:20px}
+.listen-status{align-items:center;justify-content:space-between;font-weight:760;font-size:11px;color:#8798ad}
+.listen-word{font-size:clamp(35px,10vw,53px);letter-spacing:-.06em;margin:22px 0 8px;color:#11213f;line-height:1.15}
+.listen-meaning{font-size:20px;font-weight:800;color:#203656;min-height:34px;line-height:1.45;padding:0 8px}
+.wave-mark{display:flex;justify-content:center;align-items:center;gap:3px;height:50px;margin:14px 0 2px;overflow:hidden}
+.wave-mark span{display:block;flex:0 1 4px;min-width:2px;max-width:4px;border-radius:4px;background:#cbd8e9;opacity:.85}
+.wave-mark span:nth-child(-n+12){background:#3478ff;opacity:1}
+.listen-player.is-playing .wave-mark span:nth-child(3n){animation:wave 900ms ease-in-out infinite alternate}
+.listen-player.is-playing .wave-mark span:nth-child(4n){animation:wave 1100ms ease-in-out infinite alternate-reverse}
+@keyframes wave{from{transform:scaleY(.65)}to{transform:scaleY(1.15)}}
+.listen-position{font-size:14px;font-weight:850;color:#344d70;letter-spacing:.02em}
+.listen-progress{height:9px;background:#e6edf6;margin:10px 5px 12px}
+.listen-progress>div{background:#3477f5}
+.listen-controls{display:flex;justify-content:center;align-items:center;gap:27px;margin:6px 0 0}
+.listen-controls button{border-radius:50%;display:grid;place-items:center;min-height:0;padding:0;font-weight:750}
+.listen-skip{width:59px;height:59px;background:#fff!important;border:1.5px solid #d8e3f1!important;color:#29435f!important;box-shadow:0 2px 9px rgba(33,63,100,.025)}
+.listen-toggle{width:78px;height:78px;color:#fff;font-size:32px;padding-left:5px!important;background:linear-gradient(180deg,#4388ff,#2367ed)!important;box-shadow:0 8px 22px rgba(41,109,240,.22)}
+.listen-player.is-playing .listen-toggle{padding-left:0!important;font-size:28px}
+.listen-play-caption{font-size:11px;font-weight:750;color:#627a99;margin-top:10px}
+.listen-countline{font-size:10px;color:#91a0b5;margin-top:7px;line-height:1.5;text-align:center}
+.listen-disclaimer{font-size:10px;line-height:1.7;color:#7d8ea6;padding:0 7px;margin:15px 0 0}
+/* small view refinements */
+@media(max-width:440px){
+  .app{padding-left:15px;padding-right:15px}
+  .topbar{height:71px}
+  .dashboard-heading{padding-top:4px;padding-bottom:17px}
+  .dashboard-heading h1{margin-top:10px;font-size:30px}
+  .overview-card{padding:16px 13px 12px}
+  .overview-layout{gap:11px}
+  .ring-box{flex-basis:122px;width:122px;height:122px}
+  .overview-number b{font-size:30px}
+  .overview-number span{font-size:12px}
+  .overview-copy p{font-size:10px}
+  .data-caption strong{font-size:9px}
+  .data-caption>span:last-child{font-size:9px}
+  .highlight-stat{padding:13px 9px;gap:8px;min-height:88px}
+  .stat-icon{height:40px;width:40px;flex-basis:40px}
+  .highlight-copy>span{font-size:10px}
+  .highlight-copy strong{font-size:24px}
+  .new100-card{padding:19px 17px 17px}
+  .home-review{padding:17px 12px;gap:9px}
+  .listen-heading h1{font-size:28px}
+}
+@media(max-width:355px){
+  .brand{font-size:19px}
+  .ring-box{width:108px;height:108px;flex-basis:108px}
+  .ring-number strong{font-size:24px}
+  .overview-number b{font-size:25px}
+  .overview-number span{font-size:10px}
+  .highlight-stat{gap:7px;padding:11px 7px}
+  .stat-icon{height:35px;width:35px;flex-basis:35px}
+  .stat-icon svg{width:20px;height:20px}
+  .highlight-copy>span{font-size:9px}
+  .section-picker{padding:6px}
+  .section-picker select{font-size:11px}
+  .listen-tab{font-size:10px}
+  .listen-controls{gap:22px}
+}
+@media(min-width:700px){.app{padding-left:25px;padding-right:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Compact fit on ordinary 390×844 screens: main CTA stays visible above nav. */
+@media(min-width:356px) and (max-width:440px){
+  .dashboard-heading{padding-bottom:11px}
+  .next-section{margin-top:11px}
+  .new100-progress{margin-top:15px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand">Target 1900 <small>Section達成度 · 弱点攻略 · 3秒音声リコール</small></div>
-    <button class="iconbtn" id="quickSpeak" aria-label="音声テスト">🔊</button>
+    <div class="brand" aria-label="TARGET 1900">TARGET <span>1900</span></div>
+    <button class="iconbtn" id="settingsBtn" aria-label="学習設定を開く" title="学習設定">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 15.1a1.8 1.8 0 0 0 .36 1.98l.06.06-1.65 1.65-.06-.06a1.8 1.8 0 0 0-1.98-.36l-.11.05a1.8 1.8 0 0 0-1.13 1.65v.1h-2.33v-.1a1.8 1.8 0 0 0-1.13-1.65l-.11-.05a1.8 1.8 0 0 0-1.98.36l-.06.06-1.65-1.65.06-.06a1.8 1.8 0 0 0 .36-1.98l-.05-.11A1.8 1.8 0 0 0 6.35 14h-.1v-2.33h.1A1.8 1.8 0 0 0 8 10.54l.05-.11a1.8 1.8 0 0 0-.36-1.98l-.06-.06 1.65-1.65.06.06a1.8 1.8 0 0 0 1.98.36l.11-.05a1.8 1.8 0 0 0 1.13-1.65v-.1h2.33v.1a1.8 1.8 0 0 0 1.13 1.65l.11.05a1.8 1.8 0 0 0 1.98-.36l.06-.06 1.65 1.65-.06.06a1.8 1.8 0 0 0-.36 1.98l.05.11a1.8 1.8 0 0 0 1.65 1.13h.1V14h-.1a1.8 1.8 0 0 0-1.65 1.13Z" transform="translate(-1.75 -1.25) scale(1.15)"/></svg>
+    </button>
+    <button id="quickSpeak" class="visually-hidden" tabindex="-1" aria-label="音声テスト">音声テスト</button>
   </header>
 
   <main>
     <section class="view active" id="homeView">
-      <div class="card hero">
-        <h1>思い出してから、答えを見る。</h1>
-        <p>英単語を見て音声を聞き、3秒以内に意味を想起。正解速度と誤答履歴に応じて次回復習を自動調整します。</p>
-        <div class="data-status">
-          <span class="dot" id="dataDot"></span>
-          <div><strong id="dataTitle">1900語を収録済み</strong><span id="dataSub">ファイル読み込み不要ですぐ学習できます</span></div>
-        </div>
-        <div class="notice">単語データはこのHTML内に収録済みです。スマホではHTMLを開くだけで学習できます。</div>
+      <div class="dashboard-heading">
+        <span class="eyebrow">今日の学習</span>
+        <h1>思い出すほど、<br>身につく。</h1>
       </div>
 
-      <div class="section-title">今日の状態</div>
-      <div class="stats-grid">
-        <div class="stat"><div class="v" id="dueStat">—</div><div class="k">復習期限</div></div>
-        <div class="stat"><div class="v" id="wrongStat">—</div><div class="k">誤答履歴</div></div>
-        <div class="stat"><div class="v" id="todayStat">—</div><div class="k">今日の回答</div></div>
-        <div class="stat"><div class="v" id="accStat">—</div><div class="k">累計正答率</div></div>
-      </div>
-
-
-      <div class="section-title">新規学習 · 自動100語</div>
-      <div class="card new100-card">
-        <div class="new100-top">
-          <div>
-            <span class="new100-kicker">NEXT 100</span>
-            <h2 id="new100Title">次の100語を準備中</h2>
-            <p class="new100-desc" id="new100Desc">未学習をNo.順に100語ずつ自動で選びます。</p>
+      <div class="card overview-card">
+        <div class="overview-layout">
+          <div class="ring-box" role="img" aria-label="学習済み語数の進捗">
+            <svg class="progress-ring" viewBox="0 0 144 144" aria-hidden="true">
+              <circle class="ring-track" cx="72" cy="72" r="56" fill="none" stroke-width="15" />
+              <circle id="masteryRing" class="ring-value" cx="72" cy="72" r="56" pathLength="100" fill="none" stroke-width="15" stroke-dasharray="0 100" />
+            </svg>
+            <div class="ring-number"><strong id="masteryPercent">0%</strong><small>学習済み</small></div>
           </div>
-          <div class="new100-count"><b id="new100Remaining">—</b><small>残り</small></div>
+          <div class="overview-copy">
+            <div class="overview-number"><b id="masteryCount">0</b><span> / 1900 語</span></div>
+            <div class="overview-track"><div id="masteryBar" style="width:0%"></div></div>
+            <p>一語ずつ、確実に積み重ねよう。</p>
+          </div>
         </div>
-        <div class="new100-progress"><div id="new100Progress" style="width:0%"></div></div>
-        <div class="new100-meta"><span id="new100Section">Section —</span><span id="new100Range">No.—–—</span></div>
-        <button class="primary" id="new100StartBtn">次の新規100語を始める</button>
-        <div class="new100-note">カレンダー日付に関係なく、最初に残っている100語区切りを自動選択します。途中まで進めた区切りは残りから再開します。復習語は混ぜず、新規だけに集中できます。</div>
+        <div class="data-caption"><span class="dot" id="dataDot"></span><strong id="dataTitle">1900語を収録済み</strong><span id="dataSub">オフラインでも学習できます</span></div>
       </div>
 
+      <div class="home-stats">
+        <div class="card highlight-stat">
+          <span class="stat-icon stat-icon-fire" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor"><path d="M12.5 2c.4 3.4-2 4.9-2.5 7.5-.4-1.3-1.5-2.2-2.5-2.8C7.2 10.6 3.5 12.2 4 16.3 4.5 20.3 7.7 22 12 22c4.5 0 8-2.9 8-7.2 0-3-1.5-5.7-4.1-7.7.1 2.3-1.2 3.7-2.1 4.1.4-3.5-.2-6.3-1.3-9.2Z"/></svg></span>
+          <div class="highlight-copy"><span>学習継続日数</span><div><strong id="streakStat">0</strong><em>日</em></div></div>
+        </div>
+        <div class="card highlight-stat">
+          <span class="stat-icon stat-icon-chart" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M5 18v-5M12 18V9M19 18V5"/></svg></span>
+          <div class="highlight-copy"><span>今週の回答数</span><div><strong id="weeklyStat">0</strong><em>回</em></div></div>
+        </div>
+      </div>
+
+      <div class="card new100-card">
+        <div class="feature-top"><span class="feature-ico book-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.7-9-2.5v14.8c4-.2 7 .5 9 2.5 2-2 5-2.7 9-2.5V3.5c-4-.2-7 .5-9 2.5Z"/><path d="M12 6v14.8"/></svg></span><h2>次の100語</h2><span class="feature-arrow" aria-hidden="true">›</span></div>
+        <div class="next-section" id="new100Section">Section —</div>
+        <div class="next-range" id="new100Range">No.—–—</div>
+        <div class="new100-progress"><div id="new100Progress" style="width:0%"></div></div>
+        <div class="next-progress-label"><span id="new100Done">0 / 100語</span><span><b id="new100Remaining">100</b>語 残り</span></div>
+        <button class="primary" id="new100StartBtn"><span aria-hidden="true">▶</span> 学習をはじめる</button>
+        <div class="sr-only" id="new100Title">次の100語を準備中</div>
+        <p class="next-desc" id="new100Desc">未学習の100語から続けられます。</p>
+      </div>
+
+      <button class="card home-review" id="homeWrongBtn" type="button">
+        <span class="feature-ico review-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14 5l3-3"/><path d="M21 20v-5h-5"/></svg></span>
+        <span class="home-review-copy"><strong>弱点を復習</strong><small>間違えた語を、もう一度確認。</small></span>
+        <span class="home-review-count"><b id="homeWrongCount">0</b><small>語</small></span>
+        <span class="feature-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <details class="advanced-details" id="advancedDetails">
+        <summary><span>詳しい学習メニュー・設定</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="advanced-inside">
+          <div class="stats-grid secondary-metrics">
+            <div class="stat"><div class="v" id="dueStat">—</div><div class="k">復習期限</div></div>
+            <div class="stat"><div class="v" id="wrongStat">—</div><div class="k">範囲内の誤答履歴</div></div>
+            <div class="stat"><div class="v" id="todayStat">—</div><div class="k">今日の回答</div></div>
+            <div class="stat"><div class="v" id="accStat">—</div><div class="k">累計正答率</div></div>
+          </div>
       <div class="section-title">Part 1（No.1–800）定着モード</div>
       <div class="card focus-card" id="part1FocusCard">
         <div class="focus-top">
@@ -422,9 +668,12 @@ select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:1
         </div>
       </div>
       <div class="start-wrap"><button class="primary" id="startBtn">自由範囲で学習を始める</button></div>
+        </div>
+      </details>
     </section>
 
     <section class="view" id="studyView">
+      <div class="page-heading"><span class="eyebrow">RECALL SESSION</span><h1>単語を思い出す</h1><p>意味を思い浮かべてから答えを確認。</p></div>
       <div class="study-top">
         <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
         <div class="counter" id="studyCounter">0 / 0</div>
@@ -469,6 +718,7 @@ select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:1
     </section>
 
     <section class="view" id="mistakeView">
+      <div class="page-heading"><span class="eyebrow">REVIEW</span><h1>間違えた単語</h1><p>覚え直したい語をまとめて復習。</p></div>
       <div class="toolbar">
         <input class="search" id="mistakeSearch" placeholder="単語・意味を検索">
         <button class="secondary" id="reviewWrongBtn" style="min-height:44px;padding:9px 12px">誤答復習</button>
@@ -478,40 +728,56 @@ select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:1
 
 
     <section class="view" id="listenView">
-      <div class="card listen-hero">
+      <div class="page-heading listen-heading">
         <h1>通学リスニング</h1>
-        <p>できなかった単語を、<b>英語 → 日本語 → 英語</b>の順に読み上げ、リストの最後まで行ったら先頭へ戻って巡回します。</p>
-        <div class="listen-sequence"><span class="listen-chip">English</span><span class="listen-arrow">→</span><span class="listen-chip">日本語</span><span class="listen-arrow">→</span><span class="listen-chip">English</span><span class="listen-arrow">↻</span></div>
+        <p>英語 <span>→</span> 日本語 <span>→</span> 英語</p>
       </div>
 
-      <div class="section-title">再生する単語</div>
       <div class="card listen-settings">
-        <div class="row"><div class="label"><strong>対象</strong><span>できなかった語を選ぶ</span></div><select id="listenSource"><option value="active" selected>攻略中の弱点</option><option value="mistakes">誤答した全単語</option><option value="recent">最近間違えた単語</option><option value="part1weak">Part 1 苦手順</option></select></div>
-        <div class="row"><div class="label"><strong>再生語数</strong><span>優先度の高い順</span></div><select id="listenLimit"><option value="15">15語</option><option value="30">30語</option><option value="50" selected>50語</option><option value="100">100語</option><option value="0">すべて</option></select></div>
-        <div class="row"><div class="label"><strong>日本語</strong><span>一語一義がおすすめ</span></div><select id="listenMeaningMode"><option value="primary" selected>一語一義だけ</option><option value="full">意味を全部</option></select></div>
-        <div class="row"><div class="label"><strong>順番をシャッフル</strong><span>1周ごとに並び替え</span></div><label class="toggle"><input type="checkbox" id="listenShuffle"><span></span></label></div>
-        <div class="row"><div class="label"><strong>ずっと繰り返す</strong><span>停止するまで巡回</span></div><label class="toggle"><input type="checkbox" id="listenLoop" checked><span></span></label></div>
-        <div class="row"><div class="label"><strong>画面をスリープさせない</strong><span>対応端末では通学中の停止を減らす</span></div><label class="toggle"><input type="checkbox" id="listenWake" checked><span></span></label></div>
+        <div class="listen-filter-heading"><span class="listen-filter-icon" aria-hidden="true">▶</span><h2>再生する範囲</h2></div>
+        <div class="listen-tabs" role="group" aria-label="再生対象を選択">
+          <button type="button" class="listen-tab" data-source-shortcut="section" aria-pressed="true">指定Section</button>
+          <button type="button" class="listen-tab" data-source-shortcut="active" aria-pressed="false">苦手な語</button>
+          <button type="button" class="listen-tab" data-source-shortcut="all" aria-pressed="false">すべての語</button>
+        </div>
+        <div class="section-range-box" id="listenSectionRange">
+          <div class="section-picker"><label for="listenSectionStart">開始 Section</label><select id="listenSectionStart"><option value="1">Section 1</option><option value="2">Section 2</option><option value="3">Section 3</option><option value="4">Section 4</option><option value="5">Section 5</option><option value="6">Section 6</option><option value="7">Section 7</option><option value="8">Section 8</option><option value="9">Section 9</option><option value="10">Section 10</option><option value="11">Section 11</option><option value="12">Section 12</option><option value="13">Section 13</option><option value="14">Section 14</option><option value="15">Section 15</option><option value="16">Section 16</option><option value="17">Section 17</option><option value="18">Section 18</option><option value="19">Section 19</option></select></div>
+          <div class="section-picker"><label for="listenSectionEnd">終了 Section</label><select id="listenSectionEnd"><option value="1">Section 1</option><option value="2">Section 2</option><option value="3">Section 3</option><option value="4">Section 4</option><option value="5">Section 5</option><option value="6">Section 6</option><option value="7">Section 7</option><option value="8">Section 8</option><option value="9">Section 9</option><option value="10">Section 10</option><option value="11">Section 11</option><option value="12">Section 12</option><option value="13">Section 13</option><option value="14">Section 14</option><option value="15">Section 15</option><option value="16">Section 16</option><option value="17">Section 17</option><option value="18">Section 18</option><option value="19">Section 19</option></select></div>
+        </div>
+        <div class="listen-range-caption" id="listenRangeCount">No.1–1900 ・ 1900語</div>
+        <div class="listen-limit-row"><label for="listenLimit">再生語数</label><select id="listenLimit"><option value="15">15語</option><option value="30">30語</option><option value="50">50語</option><option value="100">100語</option><option value="0" selected>すべて</option></select></div>
+        <details class="listen-extras" id="listenExtras">
+          <summary>再生の詳細設定 <span>⌄</span></summary>
+          <div class="row"><div class="label"><strong>再生対象の詳細</strong><span>誤答や最近の単語も選択可</span></div><select id="listenSource"><option value="section">指定Section</option><option value="active">攻略中の弱点</option><option value="mistakes">誤答した全単語</option><option value="recent">最近間違えた単語</option><option value="part1weak">Part 1 苦手順</option><option value="all">全1900語</option></select></div>
+          <div class="row"><div class="label"><strong>日本語の意味</strong><span>一語一義がおすすめ</span></div><select id="listenMeaningMode"><option value="primary" selected>一語一義だけ</option><option value="full">意味を全部</option></select></div>
+          <div class="row"><div class="label"><strong>順番をシャッフル</strong><span>1周ごとに並び替え</span></div><label class="toggle"><input type="checkbox" id="listenShuffle"><span></span></label></div>
+          <div class="row"><div class="label"><strong>ずっと繰り返す</strong><span>停止するまで巡回</span></div><label class="toggle"><input type="checkbox" id="listenLoop" checked><span></span></label></div>
+          <div class="row"><div class="label"><strong>画面をスリープさせない</strong><span>対応ブラウザでのみ有効</span></div><label class="toggle"><input type="checkbox" id="listenWake" checked><span></span></label></div>
+        </details>
       </div>
 
-      <div class="section-title">プレーヤー</div>
-      <div class="card listen-player">
-        <div class="listen-status"><span id="listenPosition">0 / 0</span><span id="listenCycle">0周</span></div>
+      <div class="card listen-player" id="listenPlayerCard">
+        <div class="listen-status"><span id="listenCurrentMeta">Section — ・ No.—</span><span id="listenCycle">0周</span></div>
         <div class="listen-word" id="listenWord">ready</div>
-        <div class="listen-meaning" id="listenMeaning"><span class="meaning-primary">弱点を読み込みます</span></div>
+        <div class="listen-meaning" id="listenMeaning">再生する範囲を選んでください</div>
+        <div class="wave-mark" aria-hidden="true">
+          <span style="height:4px"></span><span style="height:8px"></span><span style="height:15px"></span><span style="height:26px"></span><span style="height:13px"></span><span style="height:19px"></span><span style="height:34px"></span><span style="height:45px"></span><span style="height:23px"></span><span style="height:14px"></span><span style="height:8px"></span><span style="height:4px"></span><span style="height:15px"></span><span style="height:29px"></span><span style="height:39px"></span><span style="height:32px"></span><span style="height:13px"></span><span style="height:7px"></span><span style="height:5px"></span><span style="height:12px"></span><span style="height:28px"></span><span style="height:37px"></span><span style="height:19px"></span><span style="height:10px"></span><span style="height:6px"></span><span style="height:3px"></span>
+        </div>
+        <div class="listen-position" id="listenPosition">0 / 0</div>
         <div class="listen-progress"><div id="listenProgress" style="width:0%"></div></div>
         <div class="listen-controls">
-          <button class="listen-skip" id="listenPrevBtn" aria-label="前の単語">◀</button>
-          <button class="listen-toggle" id="listenToggleBtn">▶ 連続再生を開始</button>
-          <button class="listen-skip" id="listenNextBtn" aria-label="次の単語">▶</button>
+          <button class="listen-skip" id="listenPrevBtn" type="button" aria-label="前の単語"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zM19 5v14L8 12l11-7z"/></svg></button>
+          <button class="listen-toggle" id="listenToggleBtn" type="button" aria-label="連続再生を開始">▶</button>
+          <button class="listen-skip" id="listenNextBtn" type="button" aria-label="次の単語"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5v14l11-7-11-7z"/></svg></button>
         </div>
+        <div class="listen-play-caption" id="listenPlayCaption">タップして連続再生</div>
         <div class="listen-countline" id="listenCountLine">再生対象を計算中…</div>
-        <div class="listen-mini">このモードは<b>聞き流し</b>なので、正解・定着の記録は変更しません。覚えた判定は3秒リコールで行います。</div>
       </div>
-      <div class="listen-warning"><b>スマホの制限：</b>Webの読み上げ機能を使うため、iPhone/Safariなどでは画面ロックやバックグラウンド移行で音声が止まる場合があります。「画面をスリープさせない」をONにして、必要なら画面の明るさを下げて使ってください。</div>
+      <p class="listen-disclaimer">再生するだけでは正解・定着の履歴は変わりません。画面ロック中の再生はブラウザにより停止する場合があります。安全のため、自転車通学中は周囲の音が聞こえる状態を保ち、操作は停止してから行ってください。</p>
     </section>
 
     <section class="view" id="statsView">
+      <div class="page-heading"><span class="eyebrow">LEARNING REPORT</span><h1>学習の記録</h1><p>覚えたことと、次の復習を見える化。</p></div>
       <div class="stats-grid">
         <div class="stat"><div class="v" id="sAttempts">0</div><div class="k">総回答</div></div>
         <div class="stat"><div class="v" id="sAccuracy">—</div><div class="k">正答率</div></div>
@@ -548,18 +814,19 @@ select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:1
       <div class="section-title">データ</div>
       <div class="card settings-card">
         <div class="row"><div class="label"><strong>学習履歴を書き出す</strong><span>JSONで端末に保存</span></div><button class="secondary" id="exportBtn">書き出し</button></div>
+        <div class="row"><div class="label"><strong>旧版の履歴を取り込む</strong><span>書き出したJSONから移行</span></div><button class="secondary" id="importBtn" type="button">読み込む</button><input class="visually-hidden" type="file" id="importFile" accept=".json,application/json" aria-label="学習履歴のJSONファイル"></div>
         <div class="row"><div class="label"><strong>学習履歴をリセット</strong><span>単語データは残します</span></div><button class="danger" id="resetBtn">リセット</button></div>
       </div>
     </section>
   </main>
 </div>
 
-<nav class="nav">
-  <button data-view="homeView" class="active"><span class="ico">⌂</span>ホーム</button>
-  <button data-view="studyView"><span class="ico">▶</span>学習</button>
-  <button data-view="mistakeView"><span class="ico">↺</span>誤答</button>
-  <button data-view="listenView"><span class="ico">🎧</span>聞く</button>
-  <button data-view="statsView"><span class="ico">▥</span>記録</button>
+<nav class="nav" aria-label="メインメニュー">
+  <button data-view="homeView" class="active" type="button" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
+  <button data-view="studyView" type="button"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.7-9-2.5v14.8c4-.2 7 .5 9 2.5 2-2 5-2.7 9-2.5V3.5c-4-.2-7 .5-9 2.5Z"/><path d="M12 6v14.8"/></svg><span>学習</span></button>
+  <button data-view="mistakeView" type="button"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21H6z"/><path d="M15 2.5V7h4M9 12h7M9 16h7"/></svg><span>誤答</span></button>
+  <button data-view="listenView" type="button"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13v-2a8.5 8.5 0 0 1 17 0v2"/><rect x="2.5" y="12" width="4" height="8" rx="1.5"/><rect x="17.5" y="12" width="4" height="8" rx="1.5"/></svg><span>聞く</span></button>
+  <button data-view="statsView" type="button"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>記録</span></button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -588,7 +855,7 @@ let DAILY = loadJSON(K.daily, {});
 let PLAN = Object.assign({startDate:todayKey(),dailyNew:100}, loadJSON(K.plan, {}));
 const DEFAULT_FOCUS={phase:"book",part1End:800,bookStart:500,bookEnd:800,checkHistory:[],rescue:{}};
 let FOCUS = Object.assign({},DEFAULT_FOCUS,loadJSON(K.focus, {}));
-const DEFAULT_LISTEN={source:"active",limit:50,meaningMode:"primary",shuffle:false,loop:true,wake:true};
+const DEFAULT_LISTEN={source:"section",limit:0,meaningMode:"primary",shuffle:false,loop:true,wake:true,sectionStart:1,sectionEnd:19};
 let LISTEN=Object.assign({},DEFAULT_LISTEN,loadJSON(K.listen, {}));
 if(!Array.isArray(FOCUS.checkHistory)) FOCUS.checkHistory=[];
 if(!FOCUS.rescue || typeof FOCUS.rescue!=="object" || Array.isArray(FOCUS.rescue)) FOCUS.rescue={};
@@ -948,7 +1215,7 @@ function renderNew100(){
   if(x.complete){
     $("new100Title").textContent="1900語の新規学習を一巡しました";
     $("new100Desc").textContent="ここからは期限復習と弱点攻略を中心に進めます。";
-    $("new100Remaining").textContent="0"; $("new100Progress").style.width="100%";
+    $("new100Remaining").textContent="0"; $("new100Done").textContent="1900語すべて学習済み"; $("new100Progress").style.width="100%";
     $("new100Section").textContent="新規完了"; $("new100Range").textContent="No.1–1900";
     btn.textContent="新規学習は完了"; btn.disabled=true; btn.style.opacity=".45"; return;
   }
@@ -958,29 +1225,63 @@ function renderNew100(){
     ?(x.completed?`単語帳で覚えたこの100語を続きから確認します。残り ${x.remaining}語です。`:`まず単語帳でこの100語を一度覚え、終わったらここで3秒確認します。`)
     :(x.completed?`この100語区切りを続きから再開します。残り ${x.remaining}語です。`:`次の未学習100語をNo.順に出題します。`);
   $("new100Remaining").textContent=x.remaining;
+  $("new100Done").textContent=`${x.completed} / ${x.total}語`;
   $("new100Progress").style.width=`${x.total?x.completed/x.total*100:0}%`;
   $("new100Section").textContent=x.sectionLabel; $("new100Range").textContent=`No.${x.start}–${x.end}`;
-  btn.textContent=bookFirst?(x.completed?`残り${x.remaining}語を確認する`:`単語帳で覚えたら100語を確認`):(x.completed?`残り${x.remaining}語を続ける`:`新規100語を始める`);
+  btn.textContent=bookFirst?(x.completed?`▶ 残り${x.remaining}語を確認する`:`▶ 覚えた100語を確認する`):(x.completed?`▶ 続きから学習する`:`▶ 学習をはじめる`);
   btn.disabled=false; btn.style.opacity="1";
 }
 function readListenSettings(){
   if(!$("listenSource")) return;
   LISTEN.source=$("listenSource").value;
-  LISTEN.limit=parseInt($("listenLimit").value,10)||0;
+  LISTEN.limit=Number($("listenLimit").value)||0;
   LISTEN.meaningMode=$("listenMeaningMode").value;
   LISTEN.shuffle=$("listenShuffle").checked;
   LISTEN.loop=$("listenLoop").checked;
   LISTEN.wake=$("listenWake").checked;
+  LISTEN.sectionStart=clamp(Number($("listenSectionStart").value)||1,1,19);
+  LISTEN.sectionEnd=clamp(Number($("listenSectionEnd").value)||19,1,19);
   saveJSON(K.listen,LISTEN);
+  renderListenSelection();
 }
 function applyListenSettings(){
   if(!$("listenSource")) return;
-  $("listenSource").value=LISTEN.source||"active";
+  if(!["section","active","mistakes","recent","part1weak","all"].includes(LISTEN.source)) LISTEN.source="section";
+  LISTEN.sectionStart=clamp(Number(LISTEN.sectionStart)||1,1,19);
+  LISTEN.sectionEnd=clamp(Number(LISTEN.sectionEnd)||19,1,19);
+  if(LISTEN.sectionStart>LISTEN.sectionEnd) LISTEN.sectionEnd=LISTEN.sectionStart;
+  $("listenSource").value=LISTEN.source;
+  $("listenSectionStart").value=String(LISTEN.sectionStart);
+  $("listenSectionEnd").value=String(LISTEN.sectionEnd);
   $("listenLimit").value=String(Number(LISTEN.limit)||0);
   if(!Array.from($("listenLimit").options).some(o=>o.value===$("listenLimit").value)) $("listenLimit").value="50";
   $("listenMeaningMode").value=LISTEN.meaningMode||"primary";
-  $("listenShuffle").checked=!!LISTEN.shuffle; $("listenLoop").checked=LISTEN.loop!==false; $("listenWake").checked=LISTEN.wake!==false;
+  $("listenShuffle").checked=!!LISTEN.shuffle;
+  $("listenLoop").checked=LISTEN.loop!==false;
+  $("listenWake").checked=LISTEN.wake!==false;
+  renderListenSelection();
 }
+function renderListenSelection(){
+  if(!$("listenRangeCount")) return;
+  const sectionMode=LISTEN.source==="section";
+  $("listenSectionRange").hidden=!sectionMode;
+  document.querySelectorAll("[data-source-shortcut]").forEach(b=>{
+    const match=b.dataset.sourceShortcut===LISTEN.source || (b.dataset.sourceShortcut==="active" && ["mistakes","recent","part1weak"].includes(LISTEN.source));
+    b.classList.toggle("selected",match);
+    b.setAttribute("aria-pressed",String(match));
+  });
+  const pool=WORDS.filter(w=>sectionMode?w.section>=LISTEN.sectionStart&&w.section<=LISTEN.sectionEnd:LISTEN.source==="all");
+  if(sectionMode){
+    const a=pool[0]?.no, b=pool[pool.length-1]?.no;
+    $("listenRangeCount").textContent=pool.length?`No.${a}–${b} ・ ${pool.length}語`:`範囲内の単語がありません`;
+  }else if(LISTEN.source==="all"){
+    $("listenRangeCount").textContent=`No.1–${WORDS.length} ・ ${WORDS.length}語`;
+  }else{
+    const count=getListenPool().length;
+    $("listenRangeCount").textContent=count?`条件に合う ${count}語を再生`:`この条件の単語はまだありません`;
+  }
+}
+
 function genericWeakScore(w){
   const st=STATE[String(w.no)]||{};
   return (st.lastResult!=="correct"?40:0)+Math.min(30,(st.lapses||0)*3)+Math.max(0,8-(st.successStreak||0)*2)+(Number.isFinite(st.lastLatency)?Math.max(0,(st.lastLatency-1200)/300):3);
@@ -988,7 +1289,13 @@ function genericWeakScore(w){
 function getListenPool(){
   bootstrapRescueFromState();
   let arr=[];
-  if(LISTEN.source==="active"){
+  if(LISTEN.source==="section"){
+    const from=Math.min(LISTEN.sectionStart||1,LISTEN.sectionEnd||19);
+    const to=Math.max(LISTEN.sectionStart||1,LISTEN.sectionEnd||19);
+    arr=WORDS.filter(w=>w.section>=from&&w.section<=to);
+  }else if(LISTEN.source==="all"){
+    arr=WORDS.slice();
+  }else if(LISTEN.source==="active"){
     arr=WORDS.filter(w=>{const r=FOCUS.rescue[String(w.no)];return r&&(r.status==="red"||r.status==="amber")});
     arr.sort((a,b)=>{const ra=FOCUS.rescue[String(a.no)]?.status==="red"?1:0,rb=FOCUS.rescue[String(b.no)]?.status==="red"?1:0;return rb-ra||genericWeakScore(b)-genericWeakScore(a)});
   }else if(LISTEN.source==="recent"){
@@ -1008,13 +1315,18 @@ function renderListenPreview(){
   const pool=getListenPool();
   $("listenCountLine").textContent=pool.length?`再生対象 ${pool.length}語 · 英→日→英を巡回します`:`この条件の弱点単語はありません`;
   $("listenPosition").textContent=`0 / ${pool.length}`; $("listenCycle").textContent="0周"; $("listenProgress").style.width="0%";
+  renderListenSelection();
   if(pool.length){
     $("listenWord").textContent=pool[0].word;
     $("listenMeaning").textContent=cleanMeaningForSpeech(pool[0].meaning,LISTEN.meaningMode);
+    $("listenCurrentMeta").textContent=`Section ${pool[0].section} ・ No.${pool[0].no}`;
   }else{
-    $("listenWord").textContent="ready"; $("listenMeaning").textContent="弱点はありません";
+    $("listenWord").textContent="ready"; $("listenMeaning").textContent="対象となる単語がありません";
+    $("listenCurrentMeta").textContent="Section — ・ No.—";
   }
-  $("listenToggleBtn").textContent="▶ 連続再生を開始";
+  $("listenToggleBtn").textContent="▶";
+  $("listenToggleBtn").setAttribute("aria-label","連続再生を開始");
+  $("listenPlayCaption").textContent="タップして連続再生";
 }
 function voiceForLang(lang){
   const pref=voices.find(v=>String(v.lang||"").toLowerCase()===lang.toLowerCase());
@@ -1052,8 +1364,12 @@ function updateListenPlayer(){
   $("listenPosition").textContent=`${listenIndex+1} / ${listenQueue.length}`;
   $("listenCycle").textContent=`${listenCycles}周`;
   $("listenProgress").style.width=`${listenQueue.length?(listenIndex+1)/listenQueue.length*100:0}%`;
-  $("listenCountLine").textContent=`No.${w.no} · Section ${w.section||"—"} · ${listenQueue.length}語を巡回中`;
-  $("listenToggleBtn").textContent=listenPlaying?"■ 一時停止":"▶ 再開";
+  $("listenCountLine").textContent=`${listenQueue.length}語を再生中 · 英語 → 日本語 → 英語`;
+  $("listenCurrentMeta").textContent=`Section ${w.section||"—"} ・ No.${w.no}`;
+  $("listenToggleBtn").textContent=listenPlaying?"Ⅱ":"▶";
+  $("listenToggleBtn").setAttribute("aria-label",listenPlaying?"一時停止":"再開");
+  $("listenPlayCaption").textContent=listenPlaying?"再生中 · タップで一時停止":"タップして再開";
+  $("listenPlayerCard")?.classList.toggle("is-playing",listenPlaying);
 }
 async function runListenLoop(){
   const token=listenToken;
@@ -1354,6 +1670,28 @@ function refreshHome(){
     attempts+=s.attempts||0; corrects+=s.corrects||0;
   }
   const d=DAILY[todayKey()]||{attempts:0};
+  const learned=WORDS.filter(w=>(STATE[String(w.no)]?.attempts||0)>0).length;
+  const pct=WORDS.length?Math.round(learned/WORDS.length*100):0;
+  $("masteryCount").textContent=learned;
+  $("masteryPercent").textContent=`${pct}%`;
+  $("masteryRing").style.strokeDasharray=`${pct} 100`;
+  $("masteryRing").style.opacity=pct>0?"1":"0";
+  $("masteryBar").style.width=`${pct}%`;
+  let streak=0;
+  let cursor=todayKey();
+  if(!(DAILY[cursor]?.attempts>0)) cursor=addDaysKey(cursor,-1);
+  while(DAILY[cursor]?.attempts>0 && streak<3650){streak++;cursor=addDaysKey(cursor,-1)}
+  $("streakStat").textContent=streak;
+  const monday=localDateFromKey(todayKey());
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const weekAttempts=Object.entries(DAILY).reduce((sum,[key,val])=>{
+    const day=localDateFromKey(key);
+    return sum+(day>=monday&&day<=localDateFromKey(todayKey())?(val?.attempts||0):0);
+  },0);
+  $("weeklyStat").textContent=weekAttempts;
+  const allWrong=WORDS.filter(w=>(STATE[String(w.no)]?.lapses||0)>0).length;
+  $("homeWrongCount").textContent=allWrong;
+  $("homeWrongBtn").disabled=allWrong===0;
   $("dueStat").textContent=due;
   $("wrongStat").textContent=wrong;
   $("todayStat").textContent=d.attempts||0;
@@ -1413,6 +1751,8 @@ function buildSession(mode="normal"){
     const pool=WORDS.filter(w=>w.no>=1&&w.no<=Math.min(800,WORDS.length));
     if(pool.some(w=>!(STATE[String(w.no)]?.attempts>0))){ q=[]; }
     else q=shuffle(pool.slice()).slice(0,100).map(w=>Object.assign({},w,{_part1Check:true,_noRetry:true}));
+  }else if(mode==="homewrong"){
+    q=WORDS.filter(w=>(STATE[String(w.no)]?.lapses||0)>0).sort((a,b)=>genericWeakScore(b)-genericWeakScore(a)).slice(0,Math.max(20,SETTINGS.size));
   }else if(mode==="wrong"){
     q=inRange.filter(w=>(STATE[String(w.no)]?.lapses||0)>0)
       .sort((a,b)=>(STATE[String(b.no)]?.lastSeen||0)-(STATE[String(a.no)]?.lastSeen||0));
@@ -1435,7 +1775,7 @@ function buildSession(mode="normal"){
   sessionQueue=q.map(w=>Object.assign({},w));
   currentIndex=0; sessionCorrect=0; sessionWrong=0; sessionAnswered=0; sessionRescueRecovered=0; sessionRescueGraduated=0; retryCount={};
   if(!sessionQueue.length){
-    let msg=mode==="wrong"?"誤答履歴がありません":mode==="new100"?"新規学習する未学習語はありません":mode==="plan"?"今日の新出と期限復習は完了しています":mode==="part1old"?"1〜499で期限が来ている復習はありません":mode==="part1assess"?"500〜800の未確認はありません":mode==="part1weak"?"今日攻略する弱点はありません":mode==="sectionweak"?`Section ${currentSectionTarget||""} に攻略対象はありません`:mode==="part1check"?"800語すべてを一度確認してからランダムチェックできます":"出題できる単語がありません";
+    let msg=(mode==="wrong"||mode==="homewrong")?"誤答履歴がありません":mode==="new100"?"新規学習する未学習語はありません":mode==="plan"?"今日の新出と期限復習は完了しています":mode==="part1old"?"1〜499で期限が来ている復習はありません":mode==="part1assess"?"500〜800の未確認はありません":mode==="part1weak"?"今日攻略する弱点はありません":mode==="sectionweak"?`Section ${currentSectionTarget||""} に攻略対象はありません`:mode==="part1check"?"800語すべてを一度確認してからランダムチェックできます":"出題できる単語がありません";
     if(mode==="plan"){
       const st=planWordStats(getPlanInfo());
       if(st.dueTotal>0 && st.capRemaining<=0) msg="今日の復習上限に到達しました。残りは明日以降へ繰り越します";
@@ -1637,7 +1977,11 @@ function refreshAll(){ refreshHome(); renderMistakes(); renderStats(); }
 
 function switchView(id,refresh=true){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+  document.querySelectorAll(".nav button").forEach(b=>{
+    const active=b.dataset.view===id;
+    b.classList.toggle("active",active);
+    if(active) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
   if(refresh){
     if(id==="homeView") refreshHome();
     if(id==="mistakeView") renderMistakes();
@@ -1645,8 +1989,17 @@ function switchView(id,refresh=true){
     if(id==="statsView") renderStats();
   }
 }
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.view==="studyView"&&!sessionQueue.length){startSession("new100");return;}
+  switchView(b.dataset.view);
+}));
 
+$("settingsBtn").onclick=()=>{
+  switchView("homeView");
+  $("advancedDetails").open=true;
+  $("advancedDetails").scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("homeWrongBtn").onclick=()=>startSession("homewrong");
 $("startBtn").onclick=()=>startSession("normal");
 $("new100StartBtn").onclick=()=>startSession("new100");
 $("planStartBtn").onclick=()=>startSession("plan");
@@ -1675,10 +2028,113 @@ $("mistakeSearch").addEventListener("input",renderMistakes);
 ["listenSource","listenLimit","listenMeaningMode","listenShuffle","listenLoop","listenWake"].forEach(id=>{
   $(id).addEventListener("change",rebuildListenQueue);
 });
+["listenSectionStart","listenSectionEnd"].forEach(id=>{
+  $(id).addEventListener("change",()=>{
+    const start=Number($("listenSectionStart").value),end=Number($("listenSectionEnd").value);
+    if(start>end){
+      if(id==="listenSectionStart") $("listenSectionEnd").value=String(start);
+      else $("listenSectionStart").value=String(end);
+    }
+    rebuildListenQueue();
+  });
+});
+document.querySelectorAll("[data-source-shortcut]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const source=btn.dataset.sourceShortcut;
+    $("listenSource").value=source;
+    // For a full Section, start with all words unless the user chose a custom limit.
+    rebuildListenQueue();
+  });
+});
 $("listenToggleBtn").onclick=toggleListening;
 $("listenPrevBtn").onclick=()=>skipListen(-1);
 $("listenNextBtn").onclick=()=>skipListen(1);
 
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").addEventListener("change",async event=>{
+  const file=event.target.files?.[0];
+  event.target.value="";
+  if(!file) return;
+  if(file.size>15_000_000){toast("ファイルが大きすぎます（上限15MB）");return}
+  try{
+    const data=JSON.parse(await file.text());
+    if(!data || typeof data!=="object" || Array.isArray(data) || !data.state || typeof data.state!=="object" || Array.isArray(data.state)){
+      throw Error("学習履歴の形式ではありません");
+    }
+    const nonnegative=(v,fallback=0)=>{const n=Number(v);return Number.isFinite(n)&&n>=0?n:fallback};
+    const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
+    const importedState={};
+    for(const [id,v] of Object.entries(data.state)){
+      if(!/^[1-9]\d{0,3}$/.test(id) || Number(id)>WORDS.length || !v || typeof v!=="object" || Array.isArray(v)) continue;
+      const st={};
+      for(const prop of ["due","lapses","attempts","corrects","fluent","lastSeen","stabilityDays","lastIntervalDays","successStreak"]){
+        st[prop]=nonnegative(v[prop]);
+      }
+      st.stage=Number.isFinite(Number(v.stage))?Number(v.stage):-1;
+      st.lastLatency=v.lastLatency==null?null:nonnegative(v.lastLatency);
+      st.schedulerVersion=nonnegative(v.schedulerVersion,0);
+      st.lastResult=["correct","wrong","timeout",""].includes(v.lastResult)?v.lastResult:"";
+      importedState[id]=st;
+    }
+    const importedDaily={};
+    if(data.daily && typeof data.daily==="object" && !Array.isArray(data.daily)){
+      for(const [day,old] of Object.entries(data.daily)){
+        if(!validDate(day) || !old || typeof old!=="object") continue;
+        const v={};
+        for(const key of ["attempts","corrects","wrong","planReviews","rescued"]){v[key]=nonnegative(old[key]);}
+        importedDaily[day]=v;
+      }
+    }
+    const importedSettings=Object.assign({},SETTINGS);
+    if(data.settings && typeof data.settings==="object"){
+      const old=data.settings;
+      importedSettings.start=clamp(nonnegative(old.start,1),1,1900);
+      importedSettings.end=clamp(nonnegative(old.end,1900),1,1900);
+      importedSettings.size=clamp(nonnegative(old.size,100),1,1900);
+      importedSettings.reviewCap=clamp(nonnegative(old.reviewCap,50),0,1900);
+      importedSettings.speechRate=clamp(nonnegative(old.speechRate,.85),.5,1.5);
+      importedSettings.autoAudio=old.autoAudio!==false;
+    }
+    const importedPlan={startDate:validDate(data.plan?.startDate)||todayKey(),dailyNew:100};
+    const importedFocus=Object.assign({},DEFAULT_FOCUS,{checkHistory:[],rescue:{}});
+    if(data.focus && typeof data.focus==="object"){
+      const old=data.focus;
+      if(["book","consolidate","normal","passed"].includes(old.phase)) importedFocus.phase=old.phase;
+      for(const key of ["part1End","bookStart","bookEnd"]){importedFocus[key]=clamp(nonnegative(old[key],DEFAULT_FOCUS[key]),1,800);}
+      if(Array.isArray(old.checkHistory)){
+        importedFocus.checkHistory=old.checkHistory.filter(x=>x&&validDate(x.date)).slice(-30).map(x=>({
+          date:x.date, accuracy:clamp(nonnegative(x.accuracy),0,100),count:clamp(nonnegative(x.count),0,1900),at:nonnegative(x.at)
+        }));
+      }
+      if(old.rescue && typeof old.rescue==="object" && !Array.isArray(old.rescue)){
+        for(const [id,r] of Object.entries(old.rescue)){
+          if(!/^[1-9]\d{0,2}$/.test(id) || Number(id)>800 || !r || typeof r!=="object") continue;
+          importedFocus.rescue[id]={
+            status:["red","amber","graduated"].includes(r.status)?r.status:"red",
+            failCount:nonnegative(r.failCount),lastFailDate:validDate(r.lastFailDate),recoveredDate:validDate(r.recoveredDate),graduatedDate:validDate(r.graduatedDate),nextDue:nonnegative(r.nextDue)
+          };
+        }
+      }
+    }
+    const importedListen=Object.assign({},DEFAULT_LISTEN);
+    if(data.listen && typeof data.listen==="object"){
+      const old=data.listen;
+      if(["section","active","mistakes","recent","part1weak","all"].includes(old.source)) importedListen.source=old.source;
+      importedListen.limit=[0,15,30,50,100].includes(Number(old.limit))?Number(old.limit):0;
+      importedListen.meaningMode=old.meaningMode==="full"?"full":"primary";
+      importedListen.shuffle=old.shuffle===true;
+      importedListen.loop=old.loop!==false;
+      importedListen.wake=old.wake!==false;
+      importedListen.sectionStart=clamp(nonnegative(old.sectionStart,1),1,19);
+      importedListen.sectionEnd=clamp(nonnegative(old.sectionEnd,19),importedListen.sectionStart,19);
+    }
+    if(!confirm(`旧版の学習履歴を読み込みますか？\n\n学習履歴 ${Object.keys(importedState).length}語 / 回答記録 ${Object.keys(importedDaily).length}日\n\n現在の学習履歴は上書きされます。`)) return;
+    stopListening(true);
+    STATE=importedState;DAILY=importedDaily;SETTINGS=importedSettings;PLAN=importedPlan;FOCUS=importedFocus;LISTEN=importedListen;
+    migrateState();persistAll();applySettingsToUI();applyListenSettings();refreshAll();renderListenPreview();
+    toast(`${Object.keys(STATE).length}語の学習履歴を取り込みました`);
+  }catch(err){console.error("履歴インポート:",err);toast("JSONの形式を確認してください");}
+});
 $("exportBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state:STATE,daily:DAILY,settings:SETTINGS,plan:PLAN,focus:FOCUS,listen:LISTEN},null,2)],{type:"application/json"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`target1900-history-${todayKey()}.json`; a.click(); URL.revokeObjectURL(a.href);
